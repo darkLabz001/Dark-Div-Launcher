@@ -44,12 +44,6 @@ static void ensurePcf() {
 ***************************************************************************************/
 void _setup_gpio() {
     ensurePcf();
-
-    // Bind the global SPI to our display pins BEFORE Arduino_GFX gets to
-    // call SPI.begin() with its defaults. On ESP32-S3 the default mapping
-    // doesn't reach our SCK=36/MOSI=35/MISO=37, so without this the
-    // display gets no data and we see a solid white backlight.
-    SPI.begin(TFT_SCLK, TFT_MISO, TFT_MOSI);
 }
 
 /***************************************************************************************
